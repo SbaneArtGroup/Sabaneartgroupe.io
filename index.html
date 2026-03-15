@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabane Art Group · Œuvres d'exception</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #faf9f7;
+      color: #1e1e1e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+    /* ===== HEADER ===== */
+    .header {
+      background: #1c1c1c;
+      color: #f0e9e0;
+      padding: 1.2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #c7a25e;
+    }
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+    .logo span {
+      font-weight: 300;
+      color: #c7a25e;
+      font-size: 1rem;
+      display: block;
+      line-height: 1.2;
+    }
+    .contact-info {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255,255,255,0.08);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      transition: 0.2s;
+    }
+    .contact-item i {
+      color: #c7a25e;
+      font-size: 1.4rem;
+      width: 1.8rem;
+    }
+    .contact-item a {
+      color: #f0e9e0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-item a:hover {
+      color: #c7a25e;
+    }
+    .whatsapp-highlight {
+      background: #25d36620;
+      border: 1px solid #25d366;
+    }
+    /* ===== BANDEAU ADRESSE ===== */
+    .address-bar {
+      background: #e8e0d5;
+      color: #1e1e1e;
+      text-align: center;
+      padding: 0.6rem;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      border-bottom: 1px solid #c7a25e;
+    }
+    .address-bar i {
+      color: #a1572e;
+      margin-right: 8px;
+    }
+    /* ===== GRILLE ART ===== */
+    .art-collection {
+      max-width: 1400px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 400;
+      border-left: 8px solid #c7a25e;
+      padding-left: 1.5rem;
+      margin-bottom: 3rem;
+      color: #2a2a2a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+    /* carte œuvre */
+    .art-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.4s;
+      opacity: 0;
+      animation: fadeUp 0.7s forwards;
+      animation-delay: calc(0.1s * var(--i, 1));
+      display: flex;
+      flex-direction: column;
+    }
+    .art-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 45px -12px rgba(0,0,0,0.3);
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    /* image container avec effet */
+    .img-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      overflow: hidden;
+      background: #f0e9e0;
+      position: relative;
+    }
+    .art-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .art-card:hover .art-image {
+      transform: scale(1.08);
+    }
+    /* détail */
+    .art-info {
+      padding: 1.6rem 1.5rem 1.8rem;
+      background: white;
+      border-top: 2px solid #f3ede5;
+    }
+    .art-title {
+      font-size: 1.7rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: #232323;
+    }
+    .art-desc {
+      font-size: 1rem;
+      color: #5a4f46;
+      margin: 0.6rem 0 1.2rem;
+      line-height: 1.5;
+      font-weight: 300;
+    }
+    .price-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+    }
+    .art-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e1e1e;
+    }
+    .art-price::before {
+      content: 'DH ';
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #a1572e;
+    }
+    .whatsapp-btn {
+      background: #25d366;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(37, 211, 102, 0.3);
+    }
+    .whatsapp-btn i {
+      font-size: 1.3rem;
+    }
+    .whatsapp-btn:hover {
+      background: #20b859;
+      transform: scale(1.03);
+      box-shadow: 0 8px 14px rgba(37, 211, 102, 0.4);
+    }
+    /* admin link (petit lien discret) */
+    .admin-corner {
+      text-align: right;
+      margin: 2rem 2rem 1rem;
+    }
+    .admin-corner a {
+      color: #7a6a5a;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed #c7a25e;
+    }
+    footer {
+      background: #1c1c1c;
+      color: #adadad;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.95rem;
+      border-top: 2px solid #c7a25e;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <h1>SABANE ART GROUP</h1>
+      <span>Galerie d'exception · Marrakech</span>
+    </div>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-phone-alt"></i>
+        <a href="tel:+212666103748">06 66 10 37 48</a>
+      </div>
+      <div class="contact-item whatsapp-highlight">
+        <i class="fab fa-whatsapp"></i>
+        <a href="https://wa.me/212666103748" target="_blank">06 66 10 37 48 (WhatsApp)</a>
+      </div>
+    </div>
+  </header>
+  <div class="address-bar">
+    <i class="fas fa-map-pin"></i> Marrakech — Médina, Derb Sidi Abbas • Ouvert du mardi au dimanche 10h–19h
+  </div>
+
+  <main class="art-collection">
+    <h2 class="section-title">Œuvres récentes</h2>
+    <div class="grid" id="artGrid"></div>
+    <!-- les cartes seront injectées par JS -->
+  </main>
+
+  <!-- petit lien vers admin (sans style lourd) -->
+  <div class="admin-corner">
+    <a href="sabane-admin.html"><i class="fas fa-palette"></i> administration (créer / modifier œuvres)</a>
+  </div>
+
+  <footer>
+    <p>Sabane Art Group – Téléphone & WhatsApp <strong>06 66 10 37 48</strong> – Marrakech, Médina</p>
+    <p style="margin-top: 0.8rem; font-size:0.85rem;">Toutes les œuvres sont accompagnées d'un certificat d'authenticité</p>
+  </footer>
+
+  <script>
+    (function() {
+      // ------------------------------------------------------------------
+      // BASE DE DONNÉES DES ŒUVRES (simulée, mais alimentée depuis localStorage)
+      // Si aucune donnée n'existe, on crée un catalogue par défaut
+      // ------------------------------------------------------------------
+      const defaultArtworks = [
+        {
+          id: 'art1',
+          title: 'Lueur d’Atlas',
+          description: 'Huile sur toile, 80x80 cm. Les lumières de l’Atlas au couchant.',
+          price: 4800,
+          imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=500&auto=format&fit=crop'
+        },
+        {
+          id: 'art2',
+          title: 'Médina rouge',
+          description: 'Technique mixte, 60x80 cm. Inspiration des ruelles de Marrakech.',
+          price: 6200,
+          imageUrl: 'https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=500&auto=format&fit=crop'
+        },
+        {
+          id: 'art3',
+          title: 'Jardin secret',
+          description: 'Aquarelle et encre, 50x65 cm. La verdure et la lumière des riads.',
+          price: 3900,
+          imageUrl: 'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=500&auto=format&fit=crop'
+        },
+        {
+          id: 'art4',
+          title: 'Improvisation berbère',
+          description: 'Acrylique sur lin, 90x90 cm. Symboles et terre ocre.',
+          price: 7500,
+          imageUrl: 'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=500&auto=format&fit=crop'
+        },
+        {
+          id: 'art5',
+          title: 'Sable et lumière',
+          description: 'Photographie fine art, tirage limité, 70x100 cm.',
+          price: 2800,
+          imageUrl: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&auto=format&fit=crop'
+        },
+        {
+          id: 'art6',
+          title: 'Femme en bleu',
+          description: 'Sculpture bronze, hauteur 42 cm. Pièce unique.',
+          price: 12500,
+          imageUrl: 'https://images.unsplash.com/photo-1554188248-986adbb73be4?w=500&auto=format&fit=crop'
+        }
+      ];
+
+      // initialiser / charger depuis localStorage
+      function loadArtworks() {
+        const stored = localStorage.getItem('sabane_artworks');
+        if (stored) {
+          try {
+            return JSON.parse(stored);
+          } catch (e) {
+            return defaultArtworks;
+          }
+        } else {
+          // premier chargement : on stocke les défauts
+          localStorage.setItem('sabane_artworks', JSON.stringify(defaultArtworks));
+          return defaultArtworks;
+        }
+      }
+
+      // afficher les cartes
+      function renderGallery() {
+        const artworks = loadArtworks();
+        const grid = document.getElementById('artGrid');
+        if (!grid) return;
+        grid.innerHTML = ''; // nettoyer
+
+        artworks.forEach((art, index) => {
+          // gestion des guillemets pour whatsapp
+          const message = encodeURIComponent(`Bonjour, je suis intéressé par l'œuvre "${art.title}" à ${art.price} DH.`);
+          const whatsappUrl = `https://wa.me/212666103748?text=${message}`;
+
+          const card = document.createElement('div');
+          card.className = 'art-card';
+          card.style.setProperty('--i', index + 1); // délai animation
+          card.innerHTML = `
+            <div class="img-wrapper">
+              <img class="art-image" src="${art.imageUrl}" alt="${art.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/500x600?text=Image+non+disponible'">
+            </div>
+            <div class="art-info">
+              <h3 class="art-title">${art.title}</h3>
+              <p class="art-desc">${art.description}</p>
+              <div class="price-whatsapp">
+                <span class="art-price">${art.price.toLocaleString()}</span>
+                <a href="${whatsappUrl}" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      // écouter les modifications du localStorage (si admin modifie sur un autre onglet, mettre à jour)
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'sabane_artworks') {
+          renderGallery();
+        }
+      });
+
+      renderGallery();
+    })();
+  </script>
+
+  <!-- petit script pour forcer mise à jour après retour depuis admin (via visibility) -->
+  <script>
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) {
+        // on ré-affiche au cas où on revient d'un autre onglet avec modif
+        // pour éviter de dupliquer, on recharge simplement la fonction
+        // mais on va juste rappeler le render via un customEvent simple
+        const event = new Event('storage'); // on simule storage
+        window.dispatchEvent(event);
+      }
+    });
+  </script>
+</body>
+</html>
